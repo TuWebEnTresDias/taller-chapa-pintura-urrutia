@@ -27,7 +27,9 @@
         <span>Taller <b>Urrutia</b></span>
       </a>
       <nav aria-label="Navegación principal">
+        <a href="#taller">El taller</a>
         <a href="#servicios">Servicios</a>
+        <a href="#consulta">Consulta</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </div>
@@ -54,6 +56,11 @@
       </div>
     </section>
 
+    <section class="about wrap" id="taller" aria-labelledby="taller-titulo">
+      <h2 id="taller-titulo">El taller de Cristian Urrutia</h2>
+      <p>Cristian está al frente del taller en Bahía Blanca. Podés contarle qué parte de la carrocería querés reparar y consultar con él cómo seguir.</p>
+    </section>
+
     <section class="services wrap" id="servicios" aria-labelledby="servicios-titulo">
       <div class="section-heading">
         <h2 id="servicios-titulo">Servicios del taller</h2>
@@ -72,21 +79,52 @@
         <article class="service-card">
           <span class="service-icon icon-seguro" aria-hidden="true"></span>
           <h3>Presupuestos para seguros</h3>
-          <p>Si tu aseguradora te pide un presupuesto, consultá al taller qué datos necesita.</p>
+          <a class="section-link" href="#seguros">Preparar la consulta <span class="arrow arrow-down" aria-hidden="true"></span></a>
         </article>
       </div>
     </section>
 
-    <section class="questions" aria-labelledby="consultas-titulo">
-      <div class="wrap questions-layout">
+    <section class="guide" id="consulta" aria-labelledby="consulta-titulo">
+      <div class="wrap">
+        <h2 id="consulta-titulo">Cómo iniciar tu consulta</h2>
+        <ol class="guide-steps">
+          <li>
+            <h3>Identificá la zona</h3>
+            <p>Anotá qué parte del auto querés arreglar y tené a mano la marca y el modelo.</p>
+          </li>
+          <li>
+            <h3>Mostrá el daño</h3>
+            <p>Si podés, sacá una foto general y otra de cerca, con buena luz.</p>
+          </li>
+          <li>
+            <h3>Escribile al taller</h3>
+            <p>Mandá los datos y las fotos por WhatsApp. Contanos qué te gustaría reparar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="insurance wrap" id="seguros" aria-labelledby="seguros-titulo">
+      <div class="insurance-panel">
         <div>
-          <h2 id="consultas-titulo">Antes de consultar</h2>
-          <p>Prepará los datos de tu auto para hablar con el taller.</p>
+          <h2 id="seguros-titulo">Presupuesto para tu seguro</h2>
+          <p>El taller prepara presupuestos para compañías de seguros. Antes de escribirnos, revisá qué te pidió tu aseguradora.</p>
         </div>
+        <ul class="insurance-list">
+          <li>Si te enviaron un formulario o un formato, tenelo a mano.</li>
+          <li>Si ya tenés número de siniestro, guardalo por si te lo solicitan.</li>
+          <li>Contale al taller si te pidieron detallar una parte específica del auto.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="questions" id="preguntas" aria-labelledby="preguntas-titulo">
+      <div class="wrap questions-layout">
+        <h2 id="preguntas-titulo">Antes de ir al taller</h2>
         <div class="answers">
           <details>
-            <summary>¿Qué puedo mandar por WhatsApp?</summary>
-            <p>Contanos qué le pasó al auto e indicá la marca y el modelo. Si tenés fotos de la zona afectada, podés adjuntarlas en el chat.</p>
+            <summary>¿Cómo confirmo cuándo puedo acercarme?</summary>
+            <p>Escribinos por WhatsApp para consultar cuándo podés pasar con el auto.</p>
           </details>
           <details>
             <summary>¿Dónde queda el taller?</summary>
@@ -112,12 +150,36 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="#inicio" aria-label="Taller Urrutia, volver al inicio">
-        <span class="brand-mark" aria-hidden="true">U</span>
-        <span>Taller <b>Urrutia</b><small>Chapa y pintura automotor</small></span>
-      </a>
-      <a class="social-link" href="https://www.instagram.com/urru.tia46/">Instagram <span class="arrow arrow-up" aria-hidden="true"></span></a>
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-identity">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">U</span>
+            <span>Taller <b>Urrutia</b></span>
+          </div>
+          <p>Chapa y pintura automotor en Bahía Blanca.</p>
+        </div>
+        <nav class="footer-nav" aria-labelledby="footer-nav-titulo">
+          <h2 id="footer-nav-titulo">El taller</h2>
+          <ul>
+            <li><a href="#taller">Sobre Cristian</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#consulta">Cómo consultar</a></li>
+            <li><a href="#seguros">Presupuestos para seguros</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h2>Contacto</h2>
+          <ul>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Taller%20Urrutia%2C%20Bah%C3%ADa%20Blanca&amp;query_place_id=ChIJG8qOrvy97ZURAJY95oYJeyo">Bouchard 3729 <span class="arrow arrow-up" aria-hidden="true"></span></a></li>
+            <li><a href="https://wa.me/5492915007067">WhatsApp <span class="arrow arrow-up" aria-hidden="true"></span></a></li>
+            <li><a href="https://www.instagram.com/urru.tia46/">Instagram <span class="arrow arrow-up" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <a href="#inicio">Volver arriba <span class="arrow arrow-down" aria-hidden="true"></span></a>
+      </div>
     </div>
   </footer>
 </body>

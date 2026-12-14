@@ -41,7 +41,7 @@ a:focus-visible, summary:focus-visible {
 .skip:focus { transform: none; }
 
 .site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
-.header-inner, .footer-inner {
+.header-inner {
   min-height: 4.6rem;
   display: flex;
   justify-content: space-between;
@@ -72,8 +72,8 @@ a:focus-visible, summary:focus-visible {
   font-style: italic;
   font-weight: 900;
 }
-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.85rem; }
-nav a, .social-link {
+.header-inner nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.85rem; }
+.header-inner nav a {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
@@ -82,7 +82,7 @@ nav a, .social-link {
   font-weight: 700;
   text-decoration: none;
 }
-nav a:hover, .social-link:hover, .text-link:hover { text-decoration: underline; }
+.header-inner nav a:hover, .text-link:hover { text-decoration: underline; }
 
 .hero {
   color: var(--warm-white);
@@ -226,17 +226,28 @@ h1 em { display: block; color: var(--red-light); font-style: normal; }
   background: repeating-linear-gradient(130deg, #eed096 0 5px, transparent 5px 10px);
 }
 
-.services { padding-block: 4.5rem; }
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: 1.25rem clamp(2rem, 7vw, 7rem);
+  padding-block: 3.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.about h2 { max-width: 30rem; }
+.about p {
+  max-width: 34rem;
+  padding-inline-start: 1.3rem;
+  border-inline-start: 3px solid var(--red);
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+.services { padding-block: 3.5rem 4.5rem; }
 .section-heading { margin-bottom: 1.6rem; }
 h2 {
   font-size: clamp(2.05rem, 4vw, 3.45rem);
   font-weight: 900;
   letter-spacing: -.052em;
-}
-.questions-layout > div:first-child p {
-  margin-top: .65rem;
-  color: var(--muted);
-  font-size: 1.04rem;
 }
 .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .service-card {
@@ -281,6 +292,56 @@ h2 {
 .icon-seguro::after { inset: 43% 39% 42%; border-block: 2px solid; }
 h3 { font-size: 1.33rem; letter-spacing: -.022em; }
 .service-card p { margin-top: .6rem; color: var(--muted); }
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  margin-top: .35rem;
+  color: var(--red);
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+.section-link:hover .arrow { transform: translateY(.18rem); }
+
+.guide {
+  padding-block: 3.75rem;
+  border-block: 1px solid #e6dad2;
+  background: #f1e9e0;
+}
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  list-style-position: inside;
+}
+.guide-steps li {
+  padding: 1rem 1rem 0 0;
+  border-top: 1px solid #cfc0b7;
+}
+.guide-steps li::marker { color: var(--red); font-size: 1.2rem; font-weight: 900; }
+.guide-steps h3 { display: inline; }
+.guide-steps p { margin-top: .55rem; color: var(--muted); }
+
+.insurance { padding-block: 3.5rem; }
+.insurance-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+  align-items: center;
+  gap: 1.3rem clamp(1.8rem, 4.5vw, 4.25rem);
+  padding: clamp(1.3rem, 4vw, 3rem);
+  border: 1px solid #e7c7bd;
+  border-radius: 1rem;
+  background: #f7e7df;
+}
+.insurance-panel h2 { font-size: clamp(1.85rem, 3.6vw, 3rem); }
+.insurance-panel p { margin-top: .8rem; color: #63524a; }
+.insurance-list { margin: 0; padding-inline-start: 1.25rem; color: #483832; }
+.insurance-list li { padding-inline-start: .25rem; }
+.insurance-list li + li { margin-top: .7rem; }
+.insurance-list li::marker { color: var(--red); }
 
 .questions {
   border-block: 1px solid #e6dad2;
@@ -338,9 +399,47 @@ details a { text-underline-offset: .12em; }
 .contact h2 { margin-top: .58rem; }
 address { margin-top: .67rem; color: #f0dbd1; font-style: normal; }
 
-.site-footer { background: var(--dark); color: var(--warm-white); }
-.footer-inner { padding-block: 1rem; }
-.brand small { display: block; margin-top: .28rem; color: #e1cec5; font-size: .8rem; }
+.site-footer {
+  border-top: 2px solid #a64035;
+  background: radial-gradient(ellipse at 8% 0%, #3d2220, transparent 55%), var(--dark);
+  color: var(--warm-white);
+}
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  padding-block: 2.6rem 1.6rem;
+}
+.footer-identity .brand { font-size: 1.55rem; }
+.footer-identity .brand-mark { width: 2.6rem; height: 2.6rem; font-size: 1.48rem; }
+.footer-identity p { max-width: 16rem; margin-top: .72rem; color: #e1cec5; }
+.footer-main h2 {
+  margin-bottom: .35rem;
+  color: #f2b19a;
+  font-size: .98rem;
+  letter-spacing: 0;
+}
+.footer-main ul { margin: 0; padding: 0; list-style: none; }
+.footer-main a, .footer-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding-block: .25rem;
+  color: #f3e2d8;
+  font-size: .94rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: .18em;
+}
+.footer-main a:hover, .footer-bottom a:hover { color: #ffe1ab; text-decoration: underline; }
+.footer-bottom {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: .55rem;
+  border-top: 1px solid #70524c;
+}
+.footer-bottom .arrow { rotate: -45deg; }
 
 @media (max-width: 62rem) {
   .hero-layout { min-height: initial; }
@@ -348,21 +447,29 @@ address { margin-top: .67rem; color: #f0dbd1; font-style: normal; }
 }
 @media (max-width: 43rem) {
   .wrap { width: calc(100% - 2rem); }
-  .header-inner { min-height: 4rem; gap: .5rem; }
-  nav { gap: .2rem .8rem; }
-  .hero-layout, .questions-layout, .service-grid { grid-template-columns: 1fr; }
+  .header-inner { min-height: 4rem; gap: .5rem 1rem; }
+  .header-inner nav { gap: .2rem .8rem; }
+  .hero-layout, .questions-layout, .service-grid, .about, .insurance-panel, .guide-steps { grid-template-columns: 1fr; }
   .hero-layout { gap: 1.6rem; padding-block: 2.25rem 1.5rem; }
   .hero-art { aspect-ratio: 1.62; }
-  .services, .contact { padding-block: 2.55rem; }
+  .about, .services, .guide, .insurance, .contact { padding-block: 2.55rem; }
+  .about p { padding-inline-start: .85rem; font-size: 1.04rem; }
+  .guide-steps { gap: .9rem; margin-top: 1.3rem; }
+  .guide-steps li { padding-block-start: .75rem; }
   .questions-layout { padding-block: 2.35rem; }
   .service-icon { margin-bottom: .72rem; }
   .service-card { padding: 1.1rem 1.2rem; }
   .section-heading { margin-bottom: 1.15rem; }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; padding-block: 1.8rem .9rem; }
+  .footer-identity { grid-column: 1 / -1; }
+  .footer-identity p { max-width: none; }
+}
+@media (max-width: 35rem) {
+  .header-inner { display: block; padding-top: .4rem; }
+  .header-inner nav { justify-content: space-between; column-gap: .4rem; border-top: 1px solid var(--line); }
 }
 @media (max-width: 23rem) {
-  .header-inner { flex-wrap: wrap; }
-  nav { gap: .15rem .55rem; }
-  nav a { font-size: .84rem; }
+  .header-inner nav a { font-size: .84rem; }
   .brand { font-size: .96rem; gap: .4rem; }
   .hero-actions { gap: .12rem .85rem; }
   .contact-actions { align-items: stretch; }
