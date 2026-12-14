@@ -496,7 +496,7 @@ address { margin-top: .67rem; color: #f0dbd1; font-style: normal; }
   background: #291c1a;
 }
 .gallery-photo img { display: block; width: 100%; height: auto; }
-.gallery-feature img { align-self: center; }
+.gallery-feature img { height: 100%; object-fit: cover; }
 .gallery-photo figcaption { padding: .76rem 1rem; color: var(--warm-white); font-weight: 800; }
 .gallery-photo figcaption span { display: block; color: #ecd2c6; font-size: .9rem; font-weight: 400; }
 .gallery-contact {
@@ -514,5 +514,6 @@ address { margin-top: .67rem; color: #f0dbd1; font-style: normal; }
 .gallery a:focus-visible { outline-color: #ffdba0; }
 @media (max-width: 43rem) {
   .gallery-layout { grid-template-columns: 1fr; }
+  .gallery-feature img { height: auto; }
   .gallery-contact p { max-width: 24ch; }
 }
